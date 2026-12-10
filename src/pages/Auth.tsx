@@ -62,7 +62,7 @@ const Auth = () => {
   const paymentSuccess = searchParams.get("payment_success") === "true";
   const planFromUrl = searchParams.get("plan");
   const emailFromUrl = searchParams.get("email");
-  const refSlug = searchParams.get("ref") || getStoredReferral();
+  const refSlug = (searchParams.get("ref") || getStoredReferral())?.trim().toLowerCase() || null;
 
   useEffect(() => {
     if (emailFromUrl) setEmail(decodeURIComponent(emailFromUrl));
@@ -129,11 +129,11 @@ const Auth = () => {
       const details = getStoredReferralDetails();
       const { data: mentor } = await supabase
         .from("mentor_profiles")
-        .select("id")
-        .eq("referral_slug", refSlug)
+        .select("id, user_id")
+        .ilike("referral_slug", refSlug)
         .eq("is_active", true)
         .maybeSingle();
-      if (mentor) {
+      if (mentor && mentor.user_id !== userId) {
         await supabase.from("mentor_clients").insert({
           mentor_id: mentor.id,
           client_user_id: userId,
@@ -216,6 +216,8 @@ const Auth = () => {
 
     setIsLoading(true);
     try {
+      const referralDetails = getStoredReferralDetails();
+      const storedReferralMatches = referralDetails?.ref?.toLowerCase() === refSlug;
       const { data, error } = await supabase.auth.signUp({
         email: validated.data.email,
         password: validated.data.password,
@@ -224,6 +226,11 @@ const Auth = () => {
           data: {
             display_name: validated.data.displayName,
             phone: validated.data.phone,
+            ...(refSlug ? {
+              referral_code: refSlug,
+              referral_source: storedReferralMatches ? referralDetails?.src : searchParams.get("src"),
+              referral_idea_id: storedReferralMatches ? referralDetails?.idea : searchParams.get("idea"),
+            } : {}),
           },
         },
       });

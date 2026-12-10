@@ -27,16 +27,17 @@ export function getStoredReferral(): string | null {
   return getStoredReferralDetails()?.ref ?? null;
 }
 
-export const SITE_URL = "https://humi.co.za";
-export const referralLink = (code: string) => `${SITE_URL}/auth?ref=${encodeURIComponent(code)}`;
+const getSiteOrigin = () => typeof window !== "undefined" ? window.location.origin : "https://humi.co.za";
+export const referralLink = (code: string) => `${getSiteOrigin()}/auth?ref=${encodeURIComponent(code)}`;
 
 export type SharerKind = "mentor" | "affiliate" | "none";
 
 /** Build a tracked share link: mentors link to their page, affiliates to signup with their code. */
 export function buildShareLink(kind: SharerKind, code: string | null, ideaId?: string) {
+  const origin = getSiteOrigin();
   const q = new URLSearchParams({ src: "share" });
   if (ideaId) q.set("idea", ideaId);
-  if (kind === "mentor" && code) return `${SITE_URL}/ref/${encodeURIComponent(code)}?${q}`;
-  if (kind === "affiliate" && code) { q.set("ref", code); return `${SITE_URL}/auth?${q}`; }
-  return `${SITE_URL}/auth?${q}`;
+  if (kind === "mentor" && code) return `${origin}/ref/${encodeURIComponent(code)}?${q}`;
+  if (kind === "affiliate" && code) { q.set("ref", code); return `${origin}/auth?${q}`; }
+  return `${origin}/auth?${q}`;
 }

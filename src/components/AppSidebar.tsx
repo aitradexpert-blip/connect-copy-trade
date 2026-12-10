@@ -19,7 +19,8 @@ import {
   BookOpen,
   GraduationCap,
   Crown,
-  Info
+  Info,
+  Users
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
@@ -49,6 +50,7 @@ const mainItems = [
   { title: "Journal", url: "/journal", icon: BookOpen },
   { title: "Training Center", url: "/training", icon: GraduationCap },
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
+  { title: "Affiliate Program", url: "/affiliates", icon: Users },
   { title: "Credit Usage", url: "/credits", icon: Zap },
   { title: "Notifications", url: "/notifications", icon: Bell },
 ];

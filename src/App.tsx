@@ -36,6 +36,7 @@ import MentorCenter from "./pages/MentorCenter";
 import MentorReferral from "./pages/MentorReferral";
 import MentorClientDashboard from "./pages/MentorClientDashboard";
 import MentorHub from "./pages/MentorHub";
+import Affiliates from "./pages/Affiliates";
 import InvestorPitch from "./pages/InvestorPitch";
 import About from "./pages/About";
 import ResetPassword from "./pages/ResetPassword";
@@ -181,6 +182,7 @@ const App = () => (
                 
                 {/* Mentor client dashboard (direct access) */}
                 <Route path="/mentor-dashboard" element={<MentorDashboardRoute><MentorClientDashboard /></MentorDashboardRoute>} />
+                <Route path="/affiliates" element={<ProtectedRoute><Affiliates /></ProtectedRoute>} />
 
                 {/* Free tier accessible routes (all authenticated users) */}
                 <Route path="/journal" element={<ProtectedRoute><Journal /></ProtectedRoute>} />

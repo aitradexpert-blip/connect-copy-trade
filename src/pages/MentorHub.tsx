@@ -151,6 +151,9 @@ export default function MentorHub() {
   const primaryColor = profile?.ui_config?.primary_color || "#6366f1";
   const secondaryColor = profile?.ui_config?.secondary_color || "#8b5cf6";
   const welcomeText = profile?.ui_config?.welcome_text || "AI Powered Money Magnet";
+  const shareIdentity = sharer.kind === "none" && profile?.referral_slug
+    ? { kind: "mentor" as const, code: profile.referral_slug }
+    : sharer;
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const isAndroid = /Android/.test(navigator.userAgent);
@@ -491,7 +494,7 @@ export default function MentorHub() {
 
   const copyReferralLink = () => {
     if (!profile) return;
-    const link = `${window.location.origin}/ref/${profile.referral_slug}`;
+    const link = buildShareLink("mentor", profile.referral_slug);
     navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -918,7 +921,7 @@ export default function MentorHub() {
                           <div className="flex items-center gap-2 flex-wrap justify-end">
                             <ShareMenu
                               text={`${profile?.brand_name || "My"} trade idea on HuMi: ${sig.symbol} ${sig.direction}${sig.stop_loss ? ` · SL ${sig.stop_loss}` : ""}${sig.take_profit ? ` · TP ${sig.take_profit}` : ""}. Copy it automatically:`}
-                              url={buildShareLink(sharer.kind, sharer.code, sig.id)}
+                              url={buildShareLink(shareIdentity.kind, shareIdentity.code, sig.id)}
                             />
                             <Button
                               variant="outline"
