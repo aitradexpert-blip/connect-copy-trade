@@ -1115,6 +1115,7 @@ export type Database = {
       }
       mentor_profiles: {
         Row: {
+          access_unlocked_at: string | null
           admin_notes: string | null
           brand_name: string
           created_at: string | null
@@ -1132,6 +1133,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          access_unlocked_at?: string | null
           admin_notes?: string | null
           brand_name: string
           created_at?: string | null
@@ -1148,6 +1150,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          access_unlocked_at?: string | null
           admin_notes?: string | null
           brand_name?: string
           created_at?: string | null
@@ -2277,6 +2280,10 @@ export type Database = {
       has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
       has_subscription_access: {
         Args: { _feature: string; _user_id: string }
+        Returns: boolean
+      }
+      mentor_access_unlocked: {
+        Args: Record<PropertyKey, never>
         Returns: boolean
       }
       reset_monthly_limits: {
